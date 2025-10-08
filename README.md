@@ -5,6 +5,7 @@ O USAR GITHUB DESKTOP
 # 0.5 Creacion de Ramas
 git branch <nombrenuevarama> ej. git branch app1 / git branch app2
 git checkout <nombrerama> O git switch <nombrerama>
+
 # 1. 
 Crear .gitignore (para que no se suban las cosas al repo)
 
@@ -12,26 +13,28 @@ Crear .gitignore (para que no se suban las cosas al repo)
 _pycache_/
 *.sqlite3
 
-# 2.x Crear Entorno Virtual y Activar (Windows) en TERMINAL
+# 2 Crear Entorno Virtual y Activar (Windows) y MacOS en TERMINAL
+Windows: 
 python -m venv .venv
 .venv/scripts/activate
 
-# 2.x Crear Entorno Virtual y Activar (MacOS-Linux) en TERMINAL
+MacOS:
+
 python3 -m venv .venv
 source .venv/bin/activate
 
 # 3. Instalar Django (TERMINAL)
 
 Windows: pip install django
-MacOS-Linux: pip3 install django
+MacOS-Linux: pip install django
 
 # 4. Crear requirements.txt via pip Freeze
 Windows: pip freeze > requirements.txt
 MacOS-Linux: pip3 freeze > requirements.txt
 
 # 5. Inicializar Proyecto Django via TERMINAL
-django-admin startproject <insertenombreprojecto> . (ej. django-admin startproject miproyecto .)
-Utilizar punto despues del nombre del proyecto para que se cree en la raiz.
+django-admin startproject <nombreprojecto> . (ej. django-admin startproject miproyecto .)
+!!!!Utilizar punto despues del nombre del proyecto para que se cree en la raiz!!!
 
 # 6. Configurar TEMPLATES y STATIC en settings.py (proyecto principal)
 Puede hacerse de dos maneras. Utlizando una variable global para settings.py o importado OS y utizar PATH directamente.
@@ -47,6 +50,7 @@ V1:
     STATICFILES_DIRS = [STATIC_DIR]
 
 V2:
+
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
 
@@ -55,9 +59,9 @@ Crear Carpetas TEMPLATES y STATIC en la RAIZ del Proyecto
 
 # 7. Creacion APP 1 (INICIO)
 Utilizar el comando via Terminal para crear una app (nombre a elegir)
-django-admin startapp <nombreaplicacion> (ej. django-admin startapp inicio)
+Comando: django-admin startapp <nombreaplicacion> (ej. django-admin startapp inicio)
 
-# 8. Configurar URLs de proyecto para derivar a apps
+# 8. Configurar URLs de proyecto para derivar a apps Folder Proyecto (miproyecto) en este caso!
 En urls.py del proyecto principal (no app recien creada) definimos la importacion de los urls.py de otras apps
 
 Agregamos el modulo include a  (from django.urls import path, include)
@@ -124,6 +128,8 @@ MacOS: python3 manage.py runserver
 
 # 15. Importacion de Bootstrap y Declaracion de CSS STATIC
 En base.html (el que deriva la estructura del resto de las paginas) impotamos los css y scripts que utilizaremos
+
+UTILIZAMOS LINK EN GETBOOTSTRAP.COM CDN o Content Delivery Network
 
 AGREGAR EN TAGS HEAD
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
