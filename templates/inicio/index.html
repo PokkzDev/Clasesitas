@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Inicio{% endblock %}
+{% block css %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/inicio/styles.css' %}">
+{% endblock %}
+{% block content %}
+
+
+
+
+<div class="inicio">
+    {% if Clientes %}
+        {% for cliente in Clientes %}
+            <div class="card">
+                <img src="{% static 'images/' %}{{ cliente.foto }}" alt="{{ cliente.nombre }}">
+                <h2>{{ cliente.nombre }}</h2>
+                <p>{{ cliente.descripcion }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <h1>No existen datos</h1>
+    {% endif %}
+    
+</div>
+{% endblock %}
